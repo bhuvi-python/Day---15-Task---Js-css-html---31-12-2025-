@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Input Validation</title>
+</head>
+<body>
+
+<h2>Empty Field Validation</h2>
+
+<input type="text" id="username" placeholder="Enter your name">
+<button onclick="validate()">Submit</button>
+
+<p id="msg" style="color:red;"></p>
+
+<script>
+function validate() {
+    let value = document.getElementById("username").value;
+
+    if (value === "") {
+        document.getElementById("msg").innerText = "Input field cannot be empty";
+    } else {
+        document.getElementById("msg").innerText = "Valid input!";
+    }
+}
+</script>
+
+</body>
+</html>

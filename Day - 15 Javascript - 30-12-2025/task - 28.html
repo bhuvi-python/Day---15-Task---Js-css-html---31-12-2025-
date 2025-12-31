@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add / Remove List Items</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+        input{
+            padding: 8px;
+            width: 200px;
+        }
+        button{
+            padding: 8px 12px;
+            margin-left: 5px;
+        }
+        li{
+            margin: 6px 0;
+        }
+    </style>
+</head>
+<body>
+
+<h3>My List</h3>
+
+<input type="text" id="item" placeholder="Enter item">
+<button onclick="addItem()">Add</button>
+<button onclick="removeItem()">Remove Last</button>
+
+<ul id="list"></ul>
+
+<script>
+function addItem() {
+    let input = document.getElementById("item");
+    let text = input.value.trim();
+
+    if (text === "") {
+        alert("Please enter an item");
+        return;
+    }
+
+    let li = document.createElement("li");
+    li.innerText = text;
+
+    document.getElementById("list").appendChild(li);
+    input.value = "";
+}
+
+function removeItem() {
+    let list = document.getElementById("list");
+
+    if (list.lastChild) {
+        list.removeChild(list.lastChild);
+    } else {
+        alert("No items to remove");
+    }
+}
+</script>
+
+</body>
+</html>

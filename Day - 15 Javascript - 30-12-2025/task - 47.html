@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Multiple Buttons – One Function</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        margin-top: 50px;
+    }
+    button {
+        padding: 10px 18px;
+        margin: 8px;
+        cursor: pointer;
+    }
+</style>
+</head>
+
+<body>
+
+<h2>Multiple Buttons – One Function</h2>
+
+<button onclick="handleClick(this)">Button 1</button>
+<button onclick="handleClick(this)">Button 2</button>
+<button onclick="handleClick(this)">Button 3</button>
+
+<p id="output"></p>
+
+<script>
+    function handleClick(btn) {
+        document.getElementById("output").innerText =
+            "You clicked: " + btn.innerText;
+    }
+</script>
+
+</body>
+</html>

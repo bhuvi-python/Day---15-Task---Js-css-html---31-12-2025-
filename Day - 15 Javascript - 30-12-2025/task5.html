@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Change Text Color Using Class</title>
+
+    <style>
+        .redText {
+            color: red;
+        }
+
+        .blueText {
+            color: blue;
+        }
+
+        .greenText {
+            color: green;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Change Text Color Using JavaScript</h2>
+
+    <p id="text">This text will change color</p>
+
+    <button onclick="makeRed()">Red</button>
+    <button onclick="makeBlue()">Blue</button>
+    <button onclick="makeGreen()">Green</button>
+
+    <script>
+        function makeRed() {
+            document.getElementById("text").className = "redText";
+        }
+
+        function makeBlue() {
+            document.getElementById("text").className = "blueText";
+        }
+
+        function makeGreen() {
+            document.getElementById("text").className = "greenText";
+        }
+    </script>
+
+</body>
+</html>
+

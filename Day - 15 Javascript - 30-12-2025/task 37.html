@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Password Length Check</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+        .warning{
+            color: red;
+            font-size: 14px;
+        }
+        .success{
+            color: green;
+            font-size: 14px;
+        }
+        input{
+            padding: 8px;
+            width: 250px;
+        }
+    </style>
+</head>
+<body>
+
+<h3>Password Validation</h3>
+
+<input type="password" id="password" placeholder="Enter password" oninput="checkPassword()">
+<p id="message"></p>
+
+<script>
+function checkPassword() {
+    let pwd = document.getElementById("password").value;
+    let msg = document.getElementById("message");
+
+    if (pwd.length < 8) {
+        msg.innerText = "Password must be at least 8 characters long";
+        msg.className = "warning";
+    } else {
+        msg.innerText = "Password length is valid";
+        msg.className = "success";
+    }
+}
+</script>
+
+</body>
+</html>

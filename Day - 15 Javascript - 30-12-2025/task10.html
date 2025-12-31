@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Table using JavaScript</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            text-align: center;
+        }
+
+        table{
+            width: 60%;
+            border-collapse: collapse;
+            margin: auto;
+        }
+
+        th, td{
+            border: 1px solid #333;
+            padding: 12px;
+        }
+
+        th{
+            background-color: #B89C65;
+            color: white;
+        }
+
+        tr:nth-child(even){
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Student Details</h2>
+
+<script>
+    // Create table
+    let table = document.createElement("table");
+
+    // Create header row
+    let headerRow = table.insertRow();
+    let headers = ["Name", "Age", "Course"];
+
+    for(let i = 0; i < headers.length; i++){
+        let th = document.createElement("th");
+        th.innerText = headers[i];
+        headerRow.appendChild(th);
+    }
+
+    // Data for table
+    let data = [
+        ["Bhuvaneswari", 22, "Web Development"],
+        ["Yuva", 20, "Java"],
+        ["Ruthu", 23, "Python"]
+    ];
+
+    // Create data rows
+    for(let i = 0; i < data.length; i++){
+        let row = table.insertRow();
+
+        for(let j = 0; j < data[i].length; j++){
+            let cell = row.insertCell();
+            cell.innerText = data[i][j];
+        }
+    }
+
+    // Add table to body
+    document.body.appendChild(table);
+</script>
+
+</body>
+</html>

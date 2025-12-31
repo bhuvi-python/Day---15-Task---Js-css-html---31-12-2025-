@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Product Search</title>
+
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        padding: 20px;
+    }
+    input{
+        padding: 10px;
+        width: 300px;
+        font-size: 16px;
+        margin-bottom: 15px;
+    }
+    ul{
+        list-style: none;
+        padding: 0;
+        width: 300px;
+    }
+    li{
+        padding: 10px;
+        border-bottom: 1px solid #ccc;
+    }
+    .hidden{
+        display: none;
+    }
+</style>
+</head>
+
+<body>
+
+<h2>Product Search</h2>
+
+<input type="text" id="searchInput" placeholder="Search products..." onkeyup="searchProduct()">
+
+<ul id="productList">
+    <li>Mobile Phone</li>
+    <li>Laptop</li>
+    <li>Headphones</li>
+    <li>Smart Watch</li>
+    <li>Bluetooth Speaker</li>
+    <li>Tablet</li>
+</ul>
+
+<p id="noResult" class="hidden">No products found ❌</p>
+
+<script>
+function searchProduct() {
+    let input = document.getElementById("searchInput").value.toLowerCase();
+    let products = document.querySelectorAll("#productList li");
+    let found = false;
+
+    products.forEach(product => {
+        if (product.innerText.toLowerCase().includes(input)) {
+            product.style.display = "block";
+            found = true;
+        } else {
+            product.style.display = "none";
+        }
+    });
+
+    document.getElementById("noResult").style.display = found ? "none" : "block";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Simple Login System</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        padding: 40px;
+    }
+    input {
+        padding: 8px;
+        margin: 5px 0;
+        width: 200px;
+    }
+    button {
+        padding: 8px 15px;
+        margin-top: 10px;
+        cursor: pointer;
+    }
+</style>
+</head>
+<body>
+
+<h2>Simple Login System</h2>
+
+<div id="loginBox">
+    <input type="text" id="username" placeholder="Username"><br>
+    <input type="password" id="password" placeholder="Password"><br>
+    <button onclick="login()">Login</button>
+</div>
+
+<div id="welcomeBox" style="display:none;">
+    <h3 id="welcomeText"></h3>
+    <button onclick="logout()">Logout</button>
+</div>
+
+<script>
+    // Check if user already logged in
+    if (localStorage.getItem("loggedInUser")) {
+        showWelcome();
+    }
+
+    function login() {
+        let user = document.getElementById("username").value;
+        let pass = document.getElementById("password").value;
+
+        if (user === "" || pass === "") {
+            alert("Please enter username and password");
+            return;
+        }
+
+        // Store data in localStorage
+        localStorage.setItem("loggedInUser", user);
+        localStorage.setItem("password", pass);
+
+        showWelcome();
+    }
+
+    function showWelcome() {
+        let user = localStorage.getItem("loggedInUser");
+
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("welcomeBox").style.display = "block";
+        document.getElementById("welcomeText").innerText =
+            "Welcome, " + user + " 👋";
+    }
+
+    function logout() {
+        localStorage.removeItem("loggedInUser");
+        localStorage.removeItem("password");
+
+        document.getElementById("loginBox").style.display = "block";
+        document.getElementById("welcomeBox").style.display = "none";
+    }
+</script>
+
+</body>
+</html>

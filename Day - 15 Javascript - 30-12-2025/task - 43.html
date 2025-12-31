@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Scroll To Top Button</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        height: 2000px; /* just to enable scrolling */
+        padding: 20px;
+    }
+
+    /* Scroll to top button */
+    #topBtn {
+        display: none;
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        padding: 12px 18px;
+        font-size: 16px;
+        background-color: #B89C65;
+        color: white;
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+    }
+
+    #topBtn:hover {
+        background-color: #9c7f4f;
+    }
+</style>
+</head>
+
+<body>
+
+<h2>Scroll Down the Page ⬇️</h2>
+<p>Keep scrolling to see the button...</p>
+
+<!-- Scroll to Top Button -->
+<button id="topBtn" onclick="scrollToTop()">↑</button>
+
+<script>
+    let topButton = document.getElementById("topBtn");
+
+    // Show button when user scrolls down
+    window.onscroll = function () {
+        if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+            topButton.style.display = "block";
+        } else {
+            topButton.style.display = "none";
+        }
+    };
+
+    // Scroll to top function
+    function scrollToTop() {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    }
+</script><hr>
+
+
+
+</body>
+</html>

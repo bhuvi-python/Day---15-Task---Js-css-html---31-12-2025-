@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Email Validation</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        padding: 40px;
+    }
+    input {
+        padding: 8px;
+        width: 250px;
+    }
+    button {
+        padding: 8px 15px;
+        margin-top: 10px;
+    }
+    p {
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<h2>Email Validation</h2>
+
+<input type="text" id="email" placeholder="Enter email">
+<br><br>
+<button onclick="validateEmail()">Validate</button>
+
+<p id="result"></p>
+
+<script>
+function validateEmail() {
+    let email = document.getElementById("email").value;
+    let result = document.getElementById("result");
+
+    // Regular Expression for Email Validation
+    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (email === "") {
+        result.innerText = "❌ Email cannot be empty";
+        result.style.color = "red";
+    }
+    else if (emailPattern.test(email)) {
+        result.innerText = "✅ Valid Email Address";
+        result.style.color = "green";
+    }
+    else {
+        result.innerText = "❌ Invalid Email Format";
+        result.style.color = "red";
+    }
+}
+</script>
+
+</body>
+</html>

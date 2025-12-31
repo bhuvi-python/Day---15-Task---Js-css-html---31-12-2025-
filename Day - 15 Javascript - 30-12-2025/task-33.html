@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dark / Light Mode</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background-color: white;
+            color: black;
+            text-align: center;
+            padding-top: 100px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .dark-mode{
+            background-color: #121212;
+            color: white;
+        }
+
+        button{
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Dark & Light Theme Toggle</h2>
+
+<button onclick="toggleTheme()">Toggle Theme</button>
+
+<script>
+function toggleTheme() {
+    document.body.classList.toggle("dark-mode");
+}
+</script>
+
+</body>
+</html>

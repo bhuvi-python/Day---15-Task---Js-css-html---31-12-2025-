@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Countdown Timer</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding-top: 50px;
+    }
+
+    #timer {
+        font-size: 30px;
+        font-weight: bold;
+        color: #333;
+    }
+</style>
+</head>
+
+<body>
+
+<h2>Countdown Timer</h2>
+
+<p id="timer">10</p>
+
+<button type="button" onclick="startCountdown()">Start Countdown</button>
+
+<script>
+    let time = 10;
+    let interval;
+
+    function startCountdown() {
+        // Prevent multiple intervals
+        if (interval) return;
+
+        interval = setInterval(function () {
+            document.getElementById("timer").innerText = time;
+
+            if (time === 0) {
+                clearInterval(interval);
+                interval = null;
+                alert("Time's up!");
+            } else {
+                time--;
+            }
+        }, 1000);
+    }
+</script>
+
+</body>
+</html>

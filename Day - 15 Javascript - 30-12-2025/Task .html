@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //Task - 1 Create a web page with a heading, paragraph, and an image.
+        const heading=document.createElement("h1");
+        heading.textContent="Welcome to Javascript!!"
+
+        const para=document.createElement("p");
+        para.textContent="This page is created using JavaScript DOM manipulation."
+
+        const image=document.createElement("img");
+        image.src="js.png";
+        image.alt="image";
+        image.style.marginTop="10px";
+
+        // Add elements to the page
+    document.body.appendChild(heading);
+    document.body.appendChild(para);
+    document.body.appendChild(image);
+    </script><hr>
+
+    <script>
+        //Task - 2 Create a form with name and email fields and a submit button.
+           const form=document.createElement("form");
+
+           //Creating Label and inputfields
+            const namelabel=document.createElement("label");
+            namelabel.textContent="Name:";
+            form.appendChild(namelabel);
+
+            const nameinput=document.createElement("input");
+            nameinput.type="text";
+            nameinput.placeholder = "Enter your Name";
+            form.appendChild(nameinput);
+             form.appendChild(document.createElement("br"));
+              form.appendChild(document.createElement("br"));
+            
+
+            // Create Email label
+                const emailLabel = document.createElement("label");
+                emailLabel.textContent = "Email:";
+                form.appendChild(emailLabel);
+               
+
+    // Create Email input
+            const emailInput = document.createElement("input");
+            emailInput.type = "email";
+            emailInput.placeholder = "Enter your email";
+            form.appendChild(emailInput);
+            form.appendChild(document.createElement("br"));
+            form.appendChild(document.createElement("br"));
+             
+             
+
+    // Create Submit button
+            const submitBtn = document.createElement("input");
+            submitBtn.type = "submit";
+            submitBtn.value = "Submit";
+            form.appendChild(submitBtn);
+
+    // Add form to page
+            document.body.appendChild(form);
+
+    </script><br><hr>
+
+
+    <button id="alertBtn">Click Me</button>
+   <script>
+    //Task - 3 Write JavaScript to show an alert when a button is clicked.
+          
+           // Select the button
+        const button = document.getElementById("alertBtn");
+
+        // Add click event
+        button.addEventListener("click", 
+        function () 
+        {
+            alert("Button was clicked!");
+        });
+    
+   </script><br><hr>
+
+ <!--Task - 4 Change the text of a paragraph using JavaScript.-->
+
+    <p id="mypara">This is the original paragraph text.</p>
+    <button onclick="changeText()">Change Text</button>
+
+   <script>
+    
+       function changeText()
+       {
+        document.getElementById("mypara").innerText= "The paragraph text has been changed using JavaScript!";
+       }
+  </script><hr>
+
+  <script>
+    //Task - 8 Show the current date on the webpage using JavaScript.
+    
+    let today = new Date();
+    document.write("Today's Date: " + today.toDateString());
+</script><hr>
+
+
+<!--Task - 9 Hide and show a paragraph using a button.-->
+<p id="para">When button is clicked,Hide or show the Paragraph Text</p>
+<button onclick="hideshow()">Hide/show</button>
+<script>
+    function hideshow() 
+    {
+      let p=document.getElementById("para");
+      if(p.style.display === "none")
+      {
+        p.style.display = "block";  //show
+      }
+      else
+      {
+         p.style.display = "none";  //hide
+      }
+    } 
+</script><hr>
+
+<!-- Task - 12 Change an image when a button is clicked.-->
+<img id="myImage" src="js.png" alt="Image">
+
+<button onclick="changeImage()">Change Image</button>
+
+<script>
+function changeImage() {
+    document.getElementById("myImage").src = "html.jpg";
+}
+</script><br><br><hr>
+
+
+<!-- Task-13  Display the value entered in an input box on the screen.-->
+<input type="text" id="userInput" placeholder="Enter something">
+<button onclick="showValue()">Show Value</button>
+
+<p id="output"></p>
+
+<script>
+function showValue() {
+    let value = document.getElementById("userInput").value;
+    document.getElementById("output").innerText = "You entered: " + value;
+}
+</script><hr>
+
+<!-- Task- 14 Disable a button after it is clicked.-->
+ 
+<button id="myBtn" onclick="disableBtn()">Click Me</button>
+
+<script>
+function disableBtn() {
+    document.getElementById("myBtn").disabled = true;
+}
+</script><hr>
+
+<!--Task - 15 Create a dropdown and display the selected value.-->
+ <h2>Select a Course</h2>
+
+<select id="course" onchange="showSelectedValue()">
+    <option value="">-- Select --</option>
+    <option value="HTML">HTML</option>
+    <option value="CSS">CSS</option>
+    <option value="JavaScript">JavaScript</option>
+    <option value="React">React</option>
+</select>
+
+<p id="result"></p>
+
+<script>
+function showSelectedValue() {
+    let selected = document.getElementById("course").value;
+    document.getElementById("result").innerText = "Selected course: " + selected;
+}
+</script><hr>
+
+<!--Task - 17 Create a counter with increment and decrement buttons..-->
+
+<div id="count">0</div>
+
+<button onclick="decrement()">-</button>
+<button onclick="increment()">+</button>
+
+<script>
+let counter = 0;
+
+function increment() {
+    counter++;
+    document.getElementById("count").innerText = counter;
+}
+
+function decrement() {
+    counter--;
+    document.getElementById("count").innerText = counter;
+}
+</script><hr>
+
+<!--Task - 18 Change font size of text using JavaScript.-->
+
+<p id="text">Click the button to change my font size</p>
+
+<button onclick="changeSize()">Change Font Size</button>
+
+<script>
+function changeSize()
+ {
+    document.getElementById("text").style.fontSize = "30px";
+}
+</script><hr>
+
+<!--Task - 19 Create a checkbox and show a message when it is checked.-->
+
+<label>
+  <input type="checkbox" id="myCheck" onchange="checkStatus()">
+  I agree to the terms and conditions
+</label>
+
+<p id="message"></p>
+
+<script>
+function checkStatus() {
+    let checkbox = document.getElementById("myCheck");
+    let msg = document.getElementById("message");
+
+    if (checkbox.checked) {
+        msg.innerText = "✅ Checkbox is checked!";
+    } else {
+        msg.innerText = "";
+    }
+}
+</script><br><hr>
+
+<!--Task - 20 Create a password field with show and hide functionality.-->
+
+<h3>Password Field</h3>
+
+<input type="password" id="password">
+<button onclick="togglePassword()">Show / Hide</button>
+
+<script>
+function togglePassword() {
+    let pwd = document.getElementById("password");
+
+    if (pwd.type === "password") {
+        pwd.type = "text";   // show password
+    } else {
+        pwd.type = "password"; // hide password
+    }
+}
+</script><hr>
+
+<!-- Task - 22 Print a message in the browser console using JavaScript.-->
+
+<h2>Check the Browser Console</h2>
+
+<script>
+console.log("Hello! This message is printed in the browser console.");
+</script><hr>
+
+<!--Task - 23 Prevent a form from submitting and reloading the page.-->
+ <h2>Form Submission</h2>
+
+<form onsubmit="handleSubmit(event)">
+    <input type="text" placeholder="Enter name" required>
+    <button type="submit">Submit</button>
+</form>
+
+<p id="msg"></p>
+
+<script>
+function handleSubmit(event) {
+    event.preventDefault();   // 🚫 stops page reload
+    document.getElementById("msg").innerText = "Form submitted successfully!";
+}
+</script><hr>
+
+ 
+<!--Task - 25 Add an external JavaScript file to an HTML page.-->
+
+<button onclick="showMessage()">Click Me</button>
+
+<!-- Link external JS file -->
+<script src="script.js"></script><hr>
+
+<!-- Task - 31 Filter a list of items based on user input.-->
+ 
+    <style>
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+        }
+
+        .popup-content {
+            background: #fff;
+            width: 300px;
+            padding: 20px;
+            margin: 150px auto;
+            text-align: center;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<button onclick="openPopup()">Open Popup</button>
+
+<div class="popup" id="popup">
+    <div class="popup-content">
+        <p>This is a popup window</p>
+        <button onclick="closePopup()">Close</button>
+    </div>
+</div>
+
+<script>
+function openPopup() {
+    document.getElementById("popup").style.display = "block";
+}
+
+function closePopup() {
+    document.getElementById("popup").style.display = "none";
+}
+</script><hr>
+
+<!--Task - 32 Store and retrieve data using localStorage.-->
+
+<h2>Store and Retrieve Data using localStorage</h2>
+
+<input type="text" id="username" placeholder="Enter your name">
+<br><br>
+
+<button onclick="saveData()">Save</button>
+<button onclick="getData()">Get</button>
+
+<p id="output"></p>
+
+<script>
+    function saveData() {
+        let name = document.getElementById("username").value;
+
+        if (name === "") {
+            alert("Please enter a name");
+            return;
+        }
+
+        localStorage.setItem("userName", name);
+        alert("Data saved successfully!");
+    }
+
+    function getData() {
+        let storedName = localStorage.getItem("userName");
+
+        if (storedName === null) {
+            document.getElementById("output").innerText = "No data found in localStorage";
+        } else {
+            document.getElementById("output").innerText = "Stored Name: " + storedName;
+        }
+    }
+</script><hr>
+
+<!-- Task - 33 Create a dark and light theme toggle.-->
+
+
+<h2>Dark & Light Theme Toggle</h2>
+
+<button onclick="toggleTheme()">Toggle Theme</button>
+
+<script>
+function toggleTheme() {
+    document.body.classList.toggle("dark-mode");
+}
+</script>
+
+<!-- Task - 34 Display data from a JSON file on a webpage.-->
+ 
+<h2>Student Details</h2>
+
+<div id="output"></div>
+
+<script>
+fetch("data.json")
+    .then(response => response.json())
+    .then(data => {
+        let output = document.getElementById("output");
+
+        data.forEach(item => {
+            let div = document.createElement("div");
+            div.className = "card";
+
+            div.innerHTML = `
+                <p><b>Name:</b> ${item.name}</p>
+                <p><b>Age:</b> ${item.age}</p>
+                <p><b>Course:</b> ${item.course}</p>
+            `;
+
+            output.appendChild(div);
+        });
+    })
+    .catch(error => {
+        console.log("Error loading JSON:", error);
+    });
+</script><hr>
+
+ 
+<!-- task - 45  Preview an image before uploading it.-->
+ <h2>Preview Image Before Upload</h2>
+
+<input type="file" accept="image/*" onchange="previewImage(event)">
+<br>
+
+<img id="preview">
+
+<script>
+function previewImage(event) {
+    const image = document.getElementById("preview");
+    const file = event.target.files[0];
+
+    if (file) {
+        image.src = URL.createObjectURL(file);
+        image.style.display = "block";
+    }
+}
+</script><hr>
+
+
+ 
+  
+</body>
+</html>

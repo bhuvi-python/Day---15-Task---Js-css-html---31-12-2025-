@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Character Counter</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        padding: 40px;
+    }
+    textarea {
+        width: 300px;
+        height: 120px;
+        padding: 10px;
+        font-size: 16px;
+    }
+    p {
+        margin-top: 10px;
+        font-size: 18px;
+        font-weight: bold;
+    }
+</style>
+</head>
+
+<body>
+
+<h2>Textarea Character Counter</h2>
+
+<textarea id="textArea" oninput="countChars()" placeholder="Type something..."></textarea>
+
+<p>Characters Typed: <span id="charCount">0</span></p>
+
+<script>
+    function countChars() {
+        let text = document.getElementById("textArea").value;
+        document.getElementById("charCount").innerText = text.length;
+    }
+</script>
+
+</body>
+</html>
